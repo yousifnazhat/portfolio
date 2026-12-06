@@ -272,6 +272,16 @@ export type Competition = {
 
 export const competitions: Competition[] = [
   {
+    id: "mt-hacks-fall-2026",
+    name: "MT-haCks Fall 2026",
+    org: "Major League Hacking (MLH)",
+    result: "1st place",
+    year: "2026",
+    detail: "Intake Desk · A hospital handoff prototype we co-built",
+    thumb: "/competitions/mt-hacks-intake-desk-presentation.jpg",
+    kind: "Hackathon",
+  },
+  {
     id: "cyber-apocalypse-2026",
     name: "Cyber Apocalypse 2026 — The Salt Crown",
     org: "Hack The Box",
@@ -314,6 +324,39 @@ export type CompetitionStudy = {
 };
 
 export const competitionStudies: Record<string, CompetitionStudy> = {
+  "mt-hacks-fall-2026": {
+    event: "Intake Desk",
+    placement: "1st place",
+    summary:
+      "First place for Intake Desk, a hospital handoff prototype we co-built. In a simulated transfer, we cut required administrative submissions from two to zero.",
+    overview:
+      "I placed first at MT-haCks Fall 2026 with Intake Desk, a hospital handoff prototype we co-built. Its handoff ontology linked patient records, imaging, staff assignments, and physician sign-off. That let the receiving nurse start work as soon as the transfer appeared in their inbox.",
+    photos: [
+      {
+        src: "/competitions/mt-hacks-intake-desk-presentation.jpg",
+        caption: "Presenting Intake Desk to the MT-haCks audience.",
+      },
+      {
+        src: "/competitions/mt-hacks-intake-desk-team.jpg",
+        caption: "Two teammates working side by side at their laptops during MT-haCks.",
+      },
+    ],
+    highlightsTitle: "Inside the handoff",
+    highlights: [
+      {
+        label: "Two submissions to zero",
+        detail:
+          "We replayed the same synthetic transfer in two versions. In the earlier version, an administrator had to prepare a brief and sign it before the nurse received an assignment. In the final version, the assignment appeared automatically.",
+      },
+      {
+        label: "Physician sign-off",
+        detail:
+          "The nurse could send the current imaging report to the physician for review while earlier images were still on request. Signing the report kept that outstanding request visible to the team.",
+      },
+    ],
+    stackTitle: "Built with",
+    stack: ["SvelteKit", "TypeScript", "SQLite"],
+  },
   "cyber-apocalypse-2026": {
     event: "Hack The Box Cyber Apocalypse 2026",
     edition: "The Salt Crown",

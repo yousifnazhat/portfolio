@@ -3,7 +3,7 @@ import { renderOg, OG_SIZE } from "../../og";
 
 export const size = OG_SIZE;
 export const contentType = "image/png";
-export const alt = "CTF competition — Yousif Nazhat";
+export const alt = "Competition result — Yousif Nazhat";
 
 export function generateStaticParams() {
   return competitions
@@ -20,10 +20,10 @@ export default async function Image({
   const c = competitions.find((x) => x.id === id);
   const s = competitionStudies[id];
   return renderOg({
-    eyebrow: `CTF · ${(c?.org ?? "Competition").toUpperCase()}`,
+    eyebrow: `${(c?.kind ?? "CTF").toUpperCase()} · ${(c?.org ?? "Competition").toUpperCase()}`,
     title: (c?.name ?? "Competition").toUpperCase(),
-    sub: s
+    sub: s?.summary ?? (s
       ? `${s.placement} · ${s.solved} solved · ${s.points} pts · team ${s.team}`
-      : "",
+      : ""),
   });
 }
